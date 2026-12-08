@@ -52,7 +52,7 @@ const TEXT := {
 		"card_title": "Cooked Books", "card_free": "Free · plays in your browser",
 		"card_url": "pokerface4am.github.io/cooked-books", "card_more": "Windows build too · open source",
 		"tick": "This recalc: %s · Quarter: %s / %s",
-		"card": "Fake card \"%s\": suspicion → %d / %d",
+		"card": "\"%s\" (fake): suspicion → %d / %d",
 		"tick_fake": "%s (honest play: %s) · Suspicion %d → %d",
 		"auditor": "Auditor: %s",
 		"report": "Last quarter's report on the wall: %s",
@@ -678,14 +678,21 @@ func _enlarge(c: Control, k: float) -> void:
 ## 底部大字提示：坐着时落在显示器下方的边框里。
 func _show_callout(text: String) -> void:
 	_callout_label.text = text
-	_callout_label.add_theme_font_size_override("font_size", 36)
+	_callout_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_callout_label.custom_minimum_size = Vector2.ZERO
 	_callout.reset_size()
-	if _callout.size.x > _ui.size.x - 24.0:   # 英文长句放不下就退到 24 号（像素字体只在 12 的整数倍时清楚）
-		_callout_label.add_theme_font_size_override("font_size", 24)
+	if _callout.size.x > _ui.size.x - 24.0:   # 一行放不下（英文长句）：字号不变，折成两行（像素字体缩小会糊，手机上也看不清）
+		_callout_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_callout_label.custom_minimum_size = Vector2(_ui.size.x - 80.0, 0.0)
+		_callout.size = Vector2.ZERO
 		_callout.reset_size()
 	_callout.position = Vector2((_ui.size.x - _callout.size.x) * 0.5, _ui.size.y - _callout.size.y - 4.0)
 	_callout.modulate.a = 0.0
 	_fade(_callout, 1.0, 0.2)
+	# 折行后的高度下一帧才算出来：等一帧按实际大小重新贴底（这一帧还几乎透明，看不出来）
+	await process_frame
+	_callout.reset_size()
+	_callout.position = Vector2((_ui.size.x - _callout.size.x) * 0.5, _ui.size.y - _callout.size.y - 4.0)
 
 
 func _hide_callout() -> void:
