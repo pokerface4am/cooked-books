@@ -1,0 +1,64 @@
+{
+  "id": "default",
+  "name": {
+    "zh": "默认公司",
+    "en": "Default Co."
+  },
+  "sheet_title": {
+    "zh": "合并利润表工作底稿.ldg",
+    "en": "consolidated_pl_workpaper.ldg"
+  },
+  "cols": [
+    {
+      "key": "A",
+      "zh": "凭证",
+      "en": "Vouchers"
+    },
+    {
+      "key": "B",
+      "zh": "分录",
+      "en": "Entries"
+    },
+    {
+      "key": "C",
+      "zh": "调整",
+      "en": "Adjustments"
+    },
+    {
+      "key": "D",
+      "zh": "合并",
+      "en": "Consolidated"
+    },
+    {
+      "key": "E",
+      "zh": "报表",
+      "en": "Statement"
+    }
+  ],
+  "rows": [
+    {
+      "key": "1",
+      "zh": "零售",
+      "en": "Retail"
+    },
+    {
+      "key": "2",
+      "zh": "批发",
+      "en": "Wholesale"
+    },
+    {
+      "key": "3",
+      "zh": "服务",
+      "en": "Services"
+    },
+    {
+      "key": "4",
+      "zh": "投资",
+      "en": "Investments"
+    }
+  ],
+  "axis_help": {
+    "zh": "列是账务流程：数字从凭证一路走到报表，所以公式只能引用左边。行是业务线：往下是跨部门汇总，所以公式只能引用上边。",
+    "en": "Columns are the bookkeeping flow: numbers travel from vouchers to the statement, so formulas only look left. Rows are business lines: going down rolls them up, so formulas only look up."
+  }
+}

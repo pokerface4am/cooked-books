@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/office/game_root.gd" id="1_root"]
+[ext_resource type="PackedScene" path="res://src/office/office.tscn" id="2_office"]
+[ext_resource type="Script" path="res://src/office/screen_container.gd" id="3_screen"]
+[ext_resource type="PackedScene" path="res://src/ui/main.tscn" id="4_main"]
+[ext_resource type="Shader" path="res://shaders/crt_glass.gdshader" id="5_glass"]
+[ext_resource type="Script" path="res://src/shell/shell.gd" id="6_shell"]
+[ext_resource type="Script" path="res://src/audio/audio_director.gd" id="7_audio"]
+
+[sub_resource type="ShaderMaterial" id="Mat_glass"]
+shader = ExtResource("5_glass")
+
+[node name="GameRoot" type="Node"]
+script = ExtResource("1_root")
+
+[node name="Office" parent="." instance=ExtResource("2_office")]
+
+[node name="GameLayer" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Screen" type="SubViewportContainer" parent="GameLayer"]
+modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+offset_right = 960.0
+offset_bottom = 540.0
+script = ExtResource("3_screen")
+
+[node name="GameViewport" type="SubViewport" parent="GameLayer/Screen"]
+canvas_item_default_texture_filter = 0
+gui_disable_input = true
+size = Vector2i(960, 540)
+size_2d_override = Vector2i(960, 540)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="Main" parent="GameLayer/Screen/GameViewport" instance=ExtResource("4_main")]
+auto_start_screen = false
+
+[node name="Glass" type="ColorRect" parent="GameLayer"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("Mat_glass")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Shell" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("6_shell")
+
+[node name="Audio" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("7_audio")

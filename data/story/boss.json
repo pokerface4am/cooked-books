@@ -1,0 +1,86 @@
+{
+  "_doc": "老板方总的台词（设计文档 11.1）。StoryDirector 读取。nodes = 固定节点：{id, priority, trigger, lines}，trigger 是 StoryDsl 条件（见 src/story/story_dsl.gd 文件头），lines 逐句点一下推进；同一 tick 多个节点满足时只出 priority 最高的一个，每个节点一局一次。chatter = 闲话池：普通季结算后、该 tick 没有节点时 25% 抽一条，档案位内不重复。季下标 0 起：2 = 第 3 季，3 = 审计季 1，6 = 第 6 季，7 = 审计季 2。office_text.json 的 boss_intro 是旧入口，内容与 intro 相同，保留给现有 office.gd。",
+  "nodes": [
+    {
+      "id": "intro", "priority": 10, "trigger": {"event": "run_start"},
+      "lines": [
+        {"zh": "还在加班？好。董事会周五要看第 3 季的数。", "en": "Still here? Good. The board wants Q3 numbers by Friday."},
+        {"zh": "我不管你怎么做，E 列我要看到六位数。", "en": "I don't care how. I want six figures in column E."},
+        {"zh": "对了，审计所换人了。姓周。你小心点。", "en": "Oh, and the auditors sent someone new. Zhou. Watch yourself."}
+      ]
+    },
+    {
+      "id": "intro_again", "priority": 20, "trigger": {"event": "run_start", "cycle_ge": 2},
+      "lines": [
+        {"zh": "又是一年。董事会周五要看第 3 季的数。", "en": "Another year. The board wants Q3 numbers by Friday."},
+        {"zh": "E 列，六位数起步。规矩你懂。", "en": "Column E, six figures minimum. You know the drill."},
+        {"zh": "姓周的还在。他记性比我好。", "en": "Zhou's still around. His memory is better than mine."}
+      ]
+    },
+    {
+      "id": "intro_debt", "priority": 30, "trigger": {"event": "run_start", "cycle_ge": 2, "debt_ge": 1},
+      "lines": [
+        {"zh": "上次的事我替你平了。你记得就行。", "en": "I smoothed over last time for you. Just remember that."},
+        {"zh": "这季的数，再漂亮一点。", "en": "Make this quarter's numbers a little prettier."}
+      ]
+    },
+    {
+      "id": "pre_audit1", "priority": 10, "trigger": {"season_end": [2]},
+      "lines": [
+        {"zh": "下季姓周的要来。该收的收一收，该藏的藏一藏。", "en": "Zhou comes next quarter. Tidy what needs tidying. Hide what needs hiding."},
+        {"zh": "别看我，我什么都没说。", "en": "Don't look at me. I didn't say anything."}
+      ]
+    },
+    {
+      "id": "year2", "priority": 10, "trigger": {"audit_passed": 0},
+      "lines": [
+        {"zh": "过了？我就说没事。", "en": "Passed? Told you it'd be fine."},
+        {"zh": "今年目标翻倍。别问我为什么，问董事会。", "en": "Targets double this year. Don't ask me why. Ask the board."}
+      ]
+    },
+    {
+      "id": "year2_fax", "priority": 20, "trigger": {"audit_passed": 0, "cycle_ge": 2},
+      "lines": [
+        {"zh": "过了？我就说没事。", "en": "Passed? Told you it'd be fine."},
+        {"zh": "今年目标翻倍。别问我为什么，问董事会。", "en": "Targets double this year. Don't ask me why. Ask the board."},
+        {"zh": "哦，柜子里有份传真，你自己看。", "en": "Oh, there's a fax in the cabinet. Read it yourself."}
+      ]
+    },
+    {
+      "id": "pre_audit2", "priority": 10, "trigger": {"season_end": [6]},
+      "lines": [
+        {"zh": "最后一关。", "en": "Last hurdle."},
+        {"zh": "做完这季，我带你去新加坡分公司。或者去别的地方。", "en": "Finish this one and I'll take you to the Singapore branch. Or somewhere else."}
+      ]
+    },
+    {
+      "id": "bust_suspicion", "priority": 10, "trigger": {"event": "bust_suspicion"},
+      "lines": [
+        {"zh": "……你一个人做的，对吧？", "en": "...You did this on your own. Right?"},
+        {"zh": "我这边会安排律师。你的。", "en": "I'll arrange a lawyer. For you."}
+      ]
+    },
+    {
+      "id": "bust_quota", "priority": 10, "trigger": {"event": "bust_quota"},
+      "lines": [
+        {"zh": "董事会不养闲人。", "en": "The board doesn't pay for dead weight."},
+        {"zh": "桌子周一前清掉。", "en": "Clear your desk by Monday."}
+      ]
+    },
+    {
+      "id": "win", "priority": 10, "trigger": {"event": "win"},
+      "lines": [
+        {"zh": "漂亮。", "en": "Beautiful."},
+        {"zh": "别高兴太早，明年还有明年的数。", "en": "Don't celebrate yet. Next year has its own numbers."}
+      ]
+    }
+  ],
+  "chatter": [
+    {"id": "chat_coffee", "lines": [{"zh": "咖啡机坏了，谁用谁修。", "en": "The coffee machine's broken. Whoever uses it fixes it."}]},
+    {"id": "chat_wang", "lines": [{"zh": "隔壁老王的公司昨天被抄了，听说是账做得太漂亮。", "en": "Wang's company next door got raided yesterday. Heard the books were too pretty."}]},
+    {"id": "chat_li", "lines": [{"zh": "你同事小李辞职了，桌子别动，他东西还在。", "en": "Li quit. Leave his desk alone, his stuff is still there."}]},
+    {"id": "chat_radio", "lines": [{"zh": "收音机别关，我听着踏实。", "en": "Leave the radio on. It calms me down."}]},
+    {"id": "chat_safe", "lines": [{"zh": "保险柜的钥匙我放家里了，密码我也忘了。", "en": "I left the safe key at home. Forgot the code, too."}]},
+    {"id": "chat_col_e", "lines": [{"zh": "E 列。记住，E 列。", "en": "Column E. Remember. Column E."}]}
+  ]
+}

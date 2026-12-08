@@ -1,0 +1,26 @@
+{
+  "_doc": "道具（2026-10-17 道具系统）：每季结算进商店时房间固定点位刷 1~2 件（RunItems.spawned），一季最多拿 1 件，抽屉 2 格。{id, name{zh,en}, desc{zh,en}, anchor, effect}：anchor = 3D 点位（ItemProps.SPOTS 的键），effect = RunItems 里的效果名（每种道具一个，不可共用）。Items: spawned at fixed room spots when a quarter ends; one pick per quarter; 2-slot drawer.",
+  "items": [
+    {"id": "coffee", "anchor": "colleague_desk", "effect": "extra_recalc",
+     "name": {"zh": "加班咖啡", "en": "Overtime Coffee"},
+     "desc": {"zh": "本季多 1 次重算（已重算过才有用）。", "en": "One more recalc this quarter (only after you've recalculated)."}},
+    {"id": "calculator", "anchor": "bookcase", "effect": "preview",
+     "name": {"zh": "旧计算器", "en": "Old Calculator"},
+     "desc": {"zh": "免费按一次：预览整表重算的结果，不耗重算、不改账。", "en": "Free run-through: preview the whole recalc without spending one or changing anything."}},
+    {"id": "whiteout", "anchor": "desk_drawer", "effect": "take_back_old",
+     "name": {"zh": "修正液", "en": "Correction Fluid"},
+     "desc": {"zh": "把一张上回合或更早放下的牌拿回手里（被它盖掉的牌回不来）。", "en": "Take back a card placed on an earlier turn (whatever it covered stays gone)."}},
+    {"id": "key", "anchor": "coat_rack", "effect": "discard_pick",
+     "name": {"zh": "文件柜钥匙", "en": "Cabinet Key"},
+     "desc": {"zh": "从弃牌堆挑一张牌回手。", "en": "Pick one card from the discard pile back into your hand."}},
+    {"id": "seal", "anchor": "safe_side", "effect": "suppress_audit",
+     "name": {"zh": "方总的印章", "en": "Mr. Fang's Seal"},
+     "desc": {"zh": "审计季用：本季剩下的时间里无视审计规则。", "en": "Audit quarter only: ignore the audit rule for the rest of the quarter."}},
+    {"id": "radio", "anchor": "radio", "effect": "reroll_shop",
+     "name": {"zh": "收音机换台", "en": "Radio Dial"},
+     "desc": {"zh": "下一次商店可以「换一批」（一次）。", "en": "Your next shop gets one \"Deal again\"."}},
+    {"id": "shredder", "anchor": "trashcan", "effect": "shred",
+     "name": {"zh": "碎纸机", "en": "Shredder"},
+     "desc": {"zh": "嫌疑立刻 -30，但会销毁你手里编号最大的一份证据（没有证据不能用）。", "en": "Suspicion -30 at once, but destroys your highest-numbered piece of evidence (needs evidence)."}}
+  ]
+}

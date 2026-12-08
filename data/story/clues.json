@@ -1,0 +1,146 @@
+{
+ "_doc": "线索物件（设计文档 11.3，文案是草案占位）。ClueBook 读取并校验。字段：id 唯一；anchor = RoomSolids 里交互区的名字；from_season = 第几个 season_idx（0 起）起出现；from_cycle = 档案位第几个周期（1 起）起出现（可省，缺省 1）；evidence_from_cycle = 证据从第几个周期起才在（可省，缺省 1；保险柜 = 4：之前开柜是空柜，不给证据 3）；kind ∈ note / fax / letter / contract / radio / safe / report；title / body = {zh, en}；effect = 标记（evidence: 1/2/3 证据编号，reveal_rule: 提前揭示下年审计规则，safe_hint: 保险柜密码规则，code_source: 保险柜密码来源）。body 里的 {rule} 由 ClueDirector.vars 替换（之后由 2D 侧接线填规则名）。季号：0~2 = 第 1 年季 1~3，3 = 审计季 1，4~6 = 第 2 年季 4~6，7 = 审计季 2。",
+ "clues": [
+  {
+   "id": "boss_note",
+   "anchor": "desk_note",
+   "from_season": 0,
+   "from_cycle": 1,
+   "kind": "note",
+   "title": {
+    "zh": "老板便签",
+    "en": "Sticky note from the boss"
+   },
+   "body": {
+    "zh": "E 列六位数。\n\n——方",
+    "en": "Six figures in column E.\n\n— F."
+   },
+   "effect": {}
+  },
+  {
+   "id": "transfer_slip",
+   "anchor": "trashcan",
+   "from_season": 1,
+   "from_cycle": 2,
+   "kind": "note",
+   "title": {
+    "zh": "撕掉一半的转账单",
+    "en": "Half of a torn transfer slip"
+   },
+   "body": {
+    "zh": "付款方：方圆实业有限公司\n收款方：星洲咨询……\n金额：人民币肆佰捌拾万元整（¥4,800,000）\n用途：咨询服务费\n审批：方（签字）\n\n（下半张不见了。）",
+    "en": "Payer: Fangyuan Industrial Co.\nPayee: Xingzhou Consulting...\nAmount: 4,800,000\nPurpose: consulting fees\nApproved: Fang (signed)\n\n(The other half is missing.)"
+   },
+   "effect": {
+    "evidence": 1
+   }
+  },
+  {
+   "id": "radio_news",
+   "anchor": "radio",
+   "from_season": 4,
+   "from_cycle": 1,
+   "kind": "radio",
+   "title": {
+    "zh": "收音机：夜间新闻",
+    "en": "Radio: late news"
+   },
+   "body": {
+    "zh": "……本市又有多家企业因财务造假被立案调查。监管部门表示，下半年将加大对上市公司年报的抽查力度，对签字会计师一并追责……",
+    "en": "...several more local companies are under investigation for falsified accounts. Regulators say random checks of annual reports will intensify in the second half, and signing accountants will be held liable as well..."
+   },
+   "effect": {}
+  },
+  {
+   "id": "audit_fax",
+   "anchor": "cabinet",
+   "from_season": 3,
+   "from_cycle": 2,
+   "kind": "fax",
+   "title": {
+    "zh": "传真：下年审计重点",
+    "en": "Fax: next year's audit focus"
+   },
+   "body": {
+    "zh": "【事务所内部 · 勿外传】\n\n次年审计重点：{rule}\n\n请项目组提前准备底稿。",
+    "en": "[INTERNAL - DO NOT FORWARD]\n\nNext year's audit focus: {rule}\n\nTeams, prepare working papers in advance."
+   },
+   "effect": {
+    "reveal_rule": true
+   }
+  },
+  {
+   "id": "resign_letter",
+   "anchor": "colleague_desk",
+   "from_season": 4,
+   "from_cycle": 2,
+   "kind": "letter",
+   "title": {
+    "zh": "小李的辞职信（草稿）",
+    "en": "Li's resignation letter (draft)"
+   },
+   "body": {
+    "zh": "方总：\n\n我考虑了很久，还是决定离开。有些数我报不下去了。\n\n……对了，保险柜密码就是您每次让我们报的那个数的前四位。您自己记着吧。\n\n小李",
+    "en": "Mr. Fang,\n\nI've thought about it for a long time and I'm leaving. There are numbers I can't report anymore.\n\n...By the way, the safe code is the first four digits of the number you always make us report. Keep it in mind.\n\nLi"
+   },
+   "effect": {
+    "safe_hint": true
+   }
+  },
+  {
+   "id": "related_contract",
+   "anchor": "cabinet_lower",
+   "from_season": 1,
+   "from_cycle": 3,
+   "kind": "contract",
+   "title": {
+    "zh": "星洲咨询 · 工商登记副本",
+    "en": "Xingzhou Consulting: registration copy"
+   },
+   "body": {
+    "zh": "企业名称：星洲咨询有限公司\n法定代表人：林（方总之妻）\n注册资本：人民币壹拾万元\n经营范围：企业管理咨询\n\n（夹在一份服务合同后面。）",
+    "en": "Company: Xingzhou Consulting Ltd.\nLegal representative: Lin (Mr. Fang's wife)\nRegistered capital: 100,000\nScope: management consulting\n\n(Clipped behind a service contract.)"
+   },
+   "effect": {
+    "evidence": 2
+   }
+  },
+  {
+   "id": "safe_usb",
+   "anchor": "safe",
+   "from_season": 2,
+   "from_cycle": 3,
+   "evidence_from_cycle": 4,
+   "kind": "safe",
+   "title": {
+    "zh": "保险柜里的 U 盘",
+    "en": "USB stick from the safe"
+   },
+   "body": {
+    "zh": "U 盘里只有两个文件夹：\n\n「账」\n「真账」",
+    "en": "Only two folders on the stick:\n\n\"Books\"\n\"Real books\""
+   },
+   "effect": {
+    "evidence": 3
+   }
+  },
+  {
+   "id": "wall_reports",
+   "anchor": "wall_reports",
+   "from_season": 1,
+   "from_cycle": 1,
+   "kind": "report",
+   "title": {
+    "zh": "打印的季度报表",
+    "en": "Printed quarterly report"
+   },
+   "body": {
+    "zh": "本季表格快照与季利润。",
+    "en": "Snapshot of the quarter's sheet and profit."
+   },
+   "effect": {
+    "code_source": true
+   }
+  }
+ ]
+}

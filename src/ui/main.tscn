@@ -1,0 +1,343 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/game_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://src/ui/arrow_overlay.gd" id="2_arrow"]
+[ext_resource type="Script" path="res://src/ui/recalc_animator.gd" id="3_anim"]
+[ext_resource type="Script" path="res://src/ui/modal.gd" id="4_modal"]
+[ext_resource type="Material" path="res://theme/crt_material.tres" id="5_crt"]
+[ext_resource type="Script" path="res://src/ui/side_view.gd" id="6_side"]
+[ext_resource type="Script" path="res://src/ui/sheet_view.gd" id="7_sheet"]
+[ext_resource type="Script" path="res://src/ui/hand_view.gd" id="8_hand"]
+[ext_resource type="Script" path="res://src/ui/top_bar.gd" id="9_top"]
+[ext_resource type="Script" path="res://src/ui/detail_panel.gd" id="10_detail"]
+[ext_resource type="Script" path="res://src/ui/pile_icon.gd" id="11_pile"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ctrl")
+
+[node name="Desktop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0.5019608, 0.5019608, 1)
+
+[node name="Window" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Window"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="TitleBar" type="Label" parent="Window/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "表格做账"
+
+[node name="TopBar" type="HBoxContainer" parent="Window/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+script = ExtResource("9_top")
+
+[node name="SeasonLabel" type="Label" parent="Window/VBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="QuotaLabel" type="Label" parent="Window/VBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ProfitLabel" type="Label" parent="Window/VBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ProfitBar" type="ProgressBar" parent="Window/VBox/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 10)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+show_percentage = false
+
+[node name="TickLabel" type="Label" parent="Window/VBox/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+
+[node name="RecalcLabel" type="Label" parent="Window/VBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DiffLabel" type="Label" parent="Window/VBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+
+[node name="SeedLabel" type="Label" parent="Window/VBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+
+[node name="Body" type="HBoxContainer" parent="Window/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="SheetArea" type="MarginContainer" parent="Window/VBox/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("7_sheet")
+
+[node name="Sheet" type="GridContainer" parent="Window/VBox/Body/SheetArea"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 6
+
+[node name="ArrowOverlay" type="Control" parent="Window/VBox/Body/SheetArea"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_arrow")
+
+[node name="Side" type="VBoxContainer" parent="Window/VBox/Body"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(236, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+script = ExtResource("6_side")
+
+[node name="SuspPanel" type="PanelContainer" parent="Window/VBox/Body/Side"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SuspVBox" type="VBoxContainer" parent="Window/VBox/Body/Side/SuspPanel"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="SuspHead" type="HBoxContainer" parent="Window/VBox/Body/Side/SuspPanel/SuspVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="SuspTitle" type="Label" parent="Window/VBox/Body/Side/SuspPanel/SuspVBox/SuspHead"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+
+[node name="SuspNums" type="Label" parent="Window/VBox/Body/Side/SuspPanel/SuspVBox/SuspHead"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="SuspBar" type="ProgressBar" parent="Window/VBox/Body/Side/SuspPanel/SuspVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+mouse_filter = 2
+max_value = 1.0
+show_percentage = false
+
+[node name="SuspNext" type="Label" parent="Window/VBox/Body/Side/SuspPanel/SuspVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="DetailPanel" type="PanelContainer" parent="Window/VBox/Body/Side"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("10_detail")
+
+[node name="AuditPanel" type="PanelContainer" parent="Window/VBox/Body/Side"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AuditVBox" type="VBoxContainer" parent="Window/VBox/Body/Side/AuditPanel"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="AuditTitle" type="Label" parent="Window/VBox/Body/Side/AuditPanel/AuditVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="AuditDesc" type="Label" parent="Window/VBox/Body/Side/AuditPanel/AuditVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="MacroPanel" type="PanelContainer" parent="Window/VBox/Body/Side"]
+clip_contents = true
+layout_mode = 2
+
+[node name="MacroVBox" type="VBoxContainer" parent="Window/VBox/Body/Side/MacroPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="MacroTitle" type="Label" parent="Window/VBox/Body/Side/MacroPanel/MacroVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+
+[node name="MacroList" type="Label" parent="Window/VBox/Body/Side/MacroPanel/MacroVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+autowrap_mode = 3
+
+[node name="DeckPanel" type="PanelContainer" parent="Window/VBox/Body/Side"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DeckVBox" type="VBoxContainer" parent="Window/VBox/Body/Side/DeckPanel"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="DeckTitle" type="Label" parent="Window/VBox/Body/Side/DeckPanel/DeckVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+
+[node name="DeckCounts" type="Label" parent="Window/VBox/Body/Side/DeckPanel/DeckVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PreviewLabel" type="Label" parent="Window/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="HintLabel" type="Label" parent="Window/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="HandBar" type="HBoxContainer" parent="Window/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DrawPile" type="Control" parent="Window/VBox/HandBar"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("11_pile")
+
+[node name="Hand" type="HBoxContainer" parent="Window/VBox/HandBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+script = ExtResource("8_hand")
+
+[node name="DiscardPile" type="Control" parent="Window/VBox/HandBar"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("11_pile")
+kind = 1
+
+[node name="RecalcButton" type="Button" parent="Window/VBox/HandBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+focus_mode = 0
+text = "回车重算 ⏎"
+
+[node name="RulesButton" type="Button" parent="Window/VBox/HandBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+focus_mode = 0
+text = "规则"
+
+[node name="RestartButton" type="Button" parent="Window/VBox/HandBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+focus_mode = 0
+text = "重开"
+
+[node name="Banner" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -24.0
+offset_right = 140.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BannerLabel" type="Label" parent="Banner"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Animator" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_anim")
+
+[node name="Modal" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_modal")
+
+[node name="CRTLayer" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="CRT" type="ColorRect" parent="CRTLayer"]
+unique_name_in_owner = true
+material = ExtResource("5_crt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

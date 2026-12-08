@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表格做账 Cooked Books</title>
+<meta name="description" content="在一张电子表格里打肉鸽构筑：公式牌串成引用链，回车重算看利润滚上去；做假账分更高，但审计嫌疑也更高。免费，浏览器里就能玩。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="表格做账 Cooked Books">
+<meta property="og:description" content="A roguelike deckbuilder inside a spreadsheet. Cook the books, watch the suspicion meter. Free, plays in your browser.">
+<meta property="og:url" content="https://pokerface4am.github.io/cooked-books/">
+<meta property="og:image" content="https://pokerface4am.github.io/cooked-books/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="表格做账 Cooked Books">
+<meta name="twitter:description" content="A roguelike deckbuilder inside a spreadsheet. Free, plays in your browser.">
+<meta name="twitter:image" content="https://pokerface4am.github.io/cooked-books/og.png">
+<link rel="icon" href="play/index.icon.png">
+<style>
+  :root { --bg: #0b0d12; --panel: #c0c0c0; --navy: #000080; --ink: #e8e6df; --dim: #9aa0aa; --gold: #ffdb73; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 56px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 34px; letter-spacing: 1px; }
+  h1 small { font-size: 18px; color: var(--dim); font-weight: 400; margin-left: 10px; }
+  .lang { background: none; border: 1px solid #39404d; color: var(--dim); padding: 4px 10px; cursor: pointer; font: inherit; font-size: 14px; }
+  .pitch { color: var(--dim); margin: 8px 0 20px; }
+  video { width: 100%; display: block; border: 1px solid #2a2f3a; background: #000; aspect-ratio: 16 / 9; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; margin: 22px 0 8px; }
+  .btn { display: inline-block; text-decoration: none; color: #000; background: var(--panel); padding: 10px 22px; font-weight: 600;
+    border: 2px solid; border-color: #fff #404040 #404040 #fff; box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf; }
+  .btn:active { border-color: #404040 #fff #fff #404040; }
+  .btn.primary { background: var(--navy); color: #fff; box-shadow: inset -1px -1px #00004a, inset 1px 1px #3b3bb8; }
+  .note { color: var(--dim); font-size: 14px; margin: 6px 0 0; }
+  .mobile { display: none; border: 1px solid #5a4a20; background: #1b1709; color: var(--gold); padding: 12px 16px; margin: 22px 0 8px; }
+  body.touch .mobile { display: block; }
+  body.touch .play { display: none; }
+  section { margin-top: 34px; }
+  h2 { font-size: 18px; margin: 0 0 10px; color: #fff; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td { border-top: 1px solid #252a34; padding: 8px 6px; vertical-align: top; }
+  td:first-child { color: var(--dim); white-space: nowrap; width: 9em; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  footer { margin-top: 40px; color: var(--dim); font-size: 13px; }
+  a { color: #9cc3ff; }
+  [data-en] { display: none; }
+  body.en [data-zh] { display: none; }
+  body.en [data-en] { display: revert; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><span data-zh>表格做账</span><span data-en>Cooked Books</span><small data-zh>Cooked Books</small><small data-en>表格做账</small></h1>
+    <button class="lang" id="lang" type="button">English</button>
+  </header>
+  <p class="pitch" data-zh>在一张电子表格里打肉鸽构筑：把公式牌放进格子、串成引用链，按回车看利润一格格滚上去。做假账分数更高，但每次重算都会抬高审计嫌疑。</p>
+  <p class="pitch" data-en>A roguelike deckbuilder inside a spreadsheet: drop formula cards into cells, chain them by reference, press Enter and watch the profit roll up. Fake entries score higher, but every recalc raises the auditor's suspicion.</p>
+
+  <video id="trailer" controls muted playsinline preload="metadata" poster="og.png">
+    <source data-src-zh="media/trailer-zh.mp4" data-src-en="media/trailer-en.mp4" type="video/mp4">
+  </video>
+
+  <div class="actions play">
+    <a class="btn primary" href="play/"><span data-zh>开始游戏</span><span data-en>Play in browser</span></a>
+    <a class="btn" href="https://github.com/pokerface4am/cooked-books/releases/latest"><span data-zh>下载 Windows 版</span><span data-en>Download for Windows</span></a>
+    <a class="btn" href="https://github.com/pokerface4am/cooked-books"><span>GitHub</span></a>
+  </div>
+  <p class="note play" data-zh>免费。网页版第一次打开要下载约 45 MB；存档保存在这个浏览器里。需要键盘和鼠标。</p>
+  <p class="note play" data-en>Free. The web version downloads about 45 MB the first time; saves stay in this browser. Keyboard and mouse required.</p>
+
+  <div class="mobile">
+    <span data-zh>这个游戏需要键盘和鼠标，手机和平板上玩不了。请用电脑打开这个网址：pokerface4am.github.io/cooked-books</span>
+    <span data-en>This game needs a keyboard and mouse and does not run on phones or tablets. Open this page on a computer: pokerface4am.github.io/cooked-books</span>
+  </div>
+
+  <section>
+    <h2 data-zh>操作</h2><h2 data-en>Controls</h2>
+    <table>
+      <tr><td data-zh>站着</td><td data-en>Standing</td>
+        <td><span data-zh>WASD 走动 · 鼠标转头 · E 交互 · 对着椅子按 E 坐下 · Esc 暂停</span><span data-en>WASD walk · mouse look · E interact · E at the chair to sit · Esc pause</span></td></tr>
+      <tr><td data-zh>坐在椅子上</td><td data-en>In the chair</td>
+        <td><span data-zh>E 坐到电脑前 · Tab 起身</span><span data-en>E use the computer · Tab stand up</span></td></tr>
+      <tr><td data-zh>表格里</td><td data-en>On the sheet</td>
+        <td><span data-zh>拖牌（或点牌再点格子）放牌 · 回车重算（按住加速）</span><span data-en>Drag a card (or click a card, then a cell) · Enter to recalc (hold to speed up)</span></td></tr>
+    </table>
+    <p class="note" data-zh>网页版里如果鼠标没被锁定（转头时光标跑出画面），在画面上点一下即可。</p>
+    <p class="note" data-en>If mouse look stops at the edge of the window, click the game once to lock the mouse.</p>
+  </section>
+
+  <section>
+    <h2 data-zh>关于</h2><h2 data-en>About</h2>
+    <ul data-zh>
+      <li>用 Claude Code 做的；代码、设计文档和测试都在 <a href="https://github.com/pokerface4am/cooked-books">GitHub</a> 上，MIT 协议。</li>
+      <li>3D 老板模型由 Blender 脚本生成，音效和音乐由代码合成；家具和人物素材来自 Kenney、Quaternius（CC0）。</li>
+      <li>中英双语，游戏里的设置里随时切换。</li>
+    </ul>
+    <ul data-en>
+      <li>Made with Claude Code. Source, design doc and tests are on <a href="https://github.com/pokerface4am/cooked-books">GitHub</a> under the MIT license.</li>
+      <li>The boss model is generated by a Blender script and all sound is synthesized in code; furniture and character assets are from Kenney and Quaternius (CC0).</li>
+      <li>English and Simplified Chinese, switchable in Settings.</li>
+    </ul>
+  </section>
+
+  <footer>© 2026 PokerFace4am · <a href="https://github.com/pokerface4am/cooked-books/blob/main/LICENSE">MIT</a></footer>
+</main>
+<script>
+  (function () {
+    var body = document.body;
+    var fine = window.matchMedia && window.matchMedia('(any-pointer: fine)').matches;
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (coarse && !fine) body.classList.add('touch');
+    var video = document.getElementById('trailer');
+    var source = video.querySelector('source');
+    var btn = document.getElementById('lang');
+    function setLang(en) {
+      body.classList.toggle('en', en);
+      document.documentElement.lang = en ? 'en' : 'zh-CN';
+      btn.textContent = en ? '中文' : 'English';
+      var src = en ? source.getAttribute('data-src-en') : source.getAttribute('data-src-zh');
+      if (source.getAttribute('src') !== src) { source.setAttribute('src', src); video.load(); }
+    }
+    var en = !/^zh/i.test(navigator.language || '');
+    btn.addEventListener('click', function () { en = !en; setLang(en); });
+    setLang(en);
+  })();
+</script>
+</body>
+</html>

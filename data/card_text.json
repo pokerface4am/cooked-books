@@ -1,0 +1,49 @@
+{
+  "_doc": "卡面公式文本模板（FormulaText 使用）。占位符：{r0}{r1} 引用名；{k} 系数；{xk} = ×k（k==1 时为空）；{xk2} = ×k2（k2==1 时为空）；{t} IF_GE 阈值；{div} = ÷div（div==1 时为空）；{plus} 全部引用用 + 连接；{times} 全部引用用 × 连接；{then} IF_FULL 的 then 分支（用 then 模板渲染）；{tpct} = t×100%（目前无模板使用）；{k2} = k2 原数（IF_SUSP 连续版的底倍率）；{v0} = 范围引用写成 SUM(r0)、单格引用写 r0（IF_AUDIT）；{cut} = |嫌疑值|（SUSP_MUL：本次最多减少的嫌疑）。",
+  "zh": {
+    "refs": {"LEFT": "左格", "UP": "上格", "UL": "左上格", "ROW": "本行左侧", "COL": "本列上方"},
+    "ops": {
+      "CONST": "={k}",
+      "MUL": "={r0}{xk}",
+      "ADD": "={r0}+{k}",
+      "SUM": "=SUM({r0}){xk}",
+      "MAX": "=MAX({r0}){xk}",
+      "COUNT": "=COUNT({r0}非空){xk}",
+      "MAXN": "=MAX({r0},{r1}){xk}",
+      "IF_GE": "=IF({r0}>={t}, {r0}{xk}, {r0}{xk2})",
+      "IF_FULL": "=IF({r0}无空格, {then}, 0)",
+      "CHAMP": "=IF({r0}非空且{r0}>={r1}, {r0}{xk}, 0)",
+      "LINK_ADD": "={plus}",
+      "LINK_MUL": "={times}{div}",
+      "SUSP_MUL": "=MIN(嫌疑,{cut}){xk}",
+      "IF_SUSP": "={r0}×({k2}+{k}×MIN(嫌疑/阈值,1))",
+      "IF_AUDIT": "=IF(审计季, {v0}{xk}, {v0}{xk2})",
+      "ACCUM": "={k}×本格重算次数",
+      "IF_NEG": "=IF({r0}<0, ABS({r0}){xk}, 0)"
+    },
+    "then": {"CONST": "{k}", "SUM": "SUM({r0}){xk}"}
+  },
+  "en": {
+    "refs": {"LEFT": "LEFT", "UP": "UP", "UL": "UP_LEFT", "ROW": "ROW_LEFT", "COL": "COL_UP"},
+    "ops": {
+      "CONST": "={k}",
+      "MUL": "={r0}{xk}",
+      "ADD": "={r0}+{k}",
+      "SUM": "=SUM({r0}){xk}",
+      "MAX": "=MAX({r0}){xk}",
+      "COUNT": "=COUNTA({r0}){xk}",
+      "MAXN": "=MAX({r0},{r1}){xk}",
+      "IF_GE": "=IF({r0}>={t}, {r0}{xk}, {r0}{xk2})",
+      "IF_FULL": "=IF(NOBLANK({r0}), {then}, 0)",
+      "CHAMP": "=IF(ISFILLED({r0}) AND {r0}>={r1}, {r0}{xk}, 0)",
+      "LINK_ADD": "={plus}",
+      "LINK_MUL": "={times}{div}",
+      "SUSP_MUL": "=MIN(SUSP,{cut}){xk}",
+      "IF_SUSP": "={r0}×({k2}+{k}×MIN(SUSP/LIMIT,1))",
+      "IF_AUDIT": "=IF(AUDIT, {v0}{xk}, {v0}{xk2})",
+      "ACCUM": "={k}×RECALCS",
+      "IF_NEG": "=IF({r0}<0, ABS({r0}){xk}, 0)"
+    },
+    "then": {"CONST": "{k}", "SUM": "SUM({r0}){xk}"}
+  }
+}

@@ -1,0 +1,15 @@
+Man in Suit (animated, low poly)
+
+Created by Quaternius (https://quaternius.com)
+Downloaded from: https://poly.pizza/m/mQnGoME1ez
+  (direct file: https://static.poly.pizza/66b57880-bcb0-479a-8d72-5c3e88afaa39.glb)
+Downloaded on: 2026-10-16
+
+License: Creative Commons Zero, CC0 1.0 Universal (public domain dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Free to use in personal, educational and commercial projects. Attribution not required
+(credit "Quaternius" if you like).
+
+Used in this project as: the boss character in src/office/office.tscn
+(animations used: HumanArmature|Man_Walk, HumanArmature|Man_Idle).

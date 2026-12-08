@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://theme/crt.gdshader" id="1_f1s42"]
+
+[resource]
+shader = ExtResource("1_f1s42")
+shader_parameter/line_strength = 0.1
+shader_parameter/line_period = 3.0
+shader_parameter/use_screen_pixels = true
+shader_parameter/vignette_strength = 0.25
+shader_parameter/vignette_inner = 0.55
+shader_parameter/vignette_outer = 0.95
+shader_parameter/vignette_color = Color(0, 0, 0.15686275, 1)
+shader_parameter/green_tint = 0.0
+shader_parameter/tint_color = Color(0.2, 1, 0.4, 1)

@@ -1,0 +1,53 @@
+{
+  "_doc": "结局（设计文档 11.0 / 11.4）。StoryDirector 读取。{id, kind, cond, collect?, title, body}。kind = run：一局的结算结局，局终时按文件顺序取第一个 cond 满足的（cond 是 StoryDsl 条件，对局终状态求值）；kind = career：生涯结局，玩家点了对应按钮（ctx.events 带 hand_over / resign）且 career_options 里有它时出。collect = false：不进档案的结局收集（缺省 true）。",
+  "endings": [
+    {
+      "id": "run_clean", "kind": "run", "cond": {"end_reason": "win", "fakes_lt": 1},
+      "title": {"zh": "年审报告：无保留意见", "en": "Audit Report: Unqualified Opinion"},
+      "body": {
+        "zh": "两年，一张假账都没放。周把推荐信放在你桌上，只写了三行，每一行都是真的。方总说今年的晋升名额没了，董事会的意思。你把键盘旁那张「E 列六位数」的便签撕了，扔进碎纸篓。",
+        "en": "Two years without a single cooked entry. Zhou left a reference letter on your desk. Three lines, every one of them true. Mr. Fang says there's no promotion this year, the board's call. You tear up the sticky note by the keyboard and drop it in the wastebasket."
+      }
+    },
+    {
+      "id": "run_landing", "kind": "run", "cond": {"end_reason": "win"},
+      "title": {"zh": "年审报告：无保留意见（附管理建议书）", "en": "Audit Report: Unqualified (with Management Letter)"},
+      "body": {
+        "zh": "过了。报告后面多了一封管理建议书，十二条，条条都点着你做过的那几格。周握手的时候说：我记性很好。方总把一张去新加坡的机票推过来，说分公司缺个懂账的人。",
+        "en": "You passed. The report came with a management letter: twelve points, each one aimed at a cell you touched. Shaking your hand, Zhou said: I have a good memory. Mr. Fang slides a ticket to Singapore across the desk. The branch needs someone who knows the books."
+      }
+    },
+    {
+      "id": "run_hearing", "kind": "run", "cond": {"end_reason": "suspicion"},
+      "title": {"zh": "听证会通知", "en": "Notice of Hearing"},
+      "body": {
+        "zh": "通知来得很快，信封很薄。方总的律师来过一次，只问了方总的事。底稿一页页摊在桌上，每一页的经办人一栏，都是你的签名。",
+        "en": "The notice came fast, in a thin envelope. Mr. Fang's lawyer visited once and only asked about Mr. Fang. The working papers lie spread on the table, page after page. On every page, under prepared by, is your signature."
+      }
+    },
+    {
+      "id": "run_layoff", "kind": "run", "cond": {"end_reason": "quota"}, "collect": false,
+      "title": {"zh": "人事通知", "en": "HR Notice"},
+      "body": {
+        "zh": "本季利润未达董事会目标。人事部的邮件只有两行，第二行是工牌归还地点。纸箱是前台给的，比小李那个大一点。",
+        "en": "Quarterly profit missed the board's target. The HR email is two lines long. The second line says where to return your badge. Reception gives you a box, a little bigger than the one Li had."
+      }
+    },
+    {
+      "id": "career_boss_gone", "kind": "career", "cond": {"event": "hand_over", "option": "hand_over"},
+      "title": {"zh": "证人保护", "en": "Witness Protection"},
+      "body": {
+        "zh": "你把两套账、半张转账单和星洲咨询的登记副本，一起推到周面前。周听完，合上笔记本，打了一个电话。第二天早上，方总是被人从办公室里请出去的，没有回头。这一局没有年审报告，你也不再需要它了。",
+        "en": "You push both sets of books, the torn transfer slip and Xingzhou's registration copy across to Zhou. Zhou listens, closes the notebook and makes one call. The next morning, Mr. Fang is escorted out of his office. He doesn't look back. There's no audit report this time, and you don't need one anymore."
+      }
+    },
+    {
+      "id": "career_resign", "kind": "career", "cond": {"event": "resign", "option": "resign"},
+      "title": {"zh": "离职证明", "en": "Certificate of Employment"},
+      "body": {
+        "zh": "辞呈只有一句话，你写了很久。方总签字时没抬头。你收拾桌子，周的推荐信还压在键盘下面。走出办公室的时候，收音机还开着，在报下周的天气。",
+        "en": "The resignation was one sentence. It took you a long time to write. Mr. Fang signed without looking up. You clear your desk. Zhou's reference letter is still under the keyboard. On your way out, the radio is still on, reading next week's weather."
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "board_keep": "season",
+  "profit_scope": "all",
+  "place_min": 0,
+  "clean_mode": "global",
+  "noref_clean": "flat",
+  "susp_value_div": 0,
+  "greedy_margin": 10
+}

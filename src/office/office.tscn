@@ -1,0 +1,243 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/office/office.gd" id="1_office"]
+[ext_resource type="Script" path="res://src/office/room_builder.gd" id="2_room"]
+[ext_resource type="Script" path="res://src/office/boss.gd" id="3_boss"]
+[ext_resource type="Script" path="res://src/office/player.gd" id="8_player"]
+[ext_resource type="Script" path="res://src/office/crosshair.gd" id="9_cross"]
+[ext_resource type="Shader" path="res://shaders/office_post.gdshader" id="4_post"]
+[ext_resource type="Shader" path="res://shaders/crt_screen.gdshader" id="5_crt"]
+[ext_resource type="FontFile" path="res://fonts/fusion-pixel-12px-monospaced-zh_hans.ttf" id="7_font"]
+
+[sub_resource type="Environment" id="Env_night"]
+background_mode = 1
+background_color = Color(0.0196, 0.0235, 0.0392, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.188, 0.212, 0.29, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 3
+tonemap_exposure = 0.95
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.04
+glow_hdr_threshold = 1.0
+fog_enabled = true
+fog_light_color = Color(0.03, 0.035, 0.055, 1)
+fog_density = 0.07
+
+[sub_resource type="QuadMesh" id="Quad_screen"]
+size = Vector2(0.4, 0.225)
+
+[sub_resource type="ShaderMaterial" id="Mat_screen"]
+shader = ExtResource("5_crt")
+shader_parameter/quad_aspect = 1.7778
+
+[sub_resource type="ShaderMaterial" id="Mat_post"]
+shader = ExtResource("4_post")
+
+[sub_resource type="LabelSettings" id="LS_line"]
+font = ExtResource("7_font")
+font_size = 24
+font_color = Color(0.93, 0.92, 0.88, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LS_speaker"]
+font = ExtResource("7_font")
+font_size = 12
+font_color = Color(0.886, 0.698, 0.353, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LS_small"]
+font = ExtResource("7_font")
+font_size = 12
+font_color = Color(0.81, 0.82, 0.8, 0.8)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LS_aim"]
+font = ExtResource("7_font")
+font_size = 12
+font_color = Color(0.498, 0.878, 0.627, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Office" type="Node"]
+script = ExtResource("1_office")
+
+[node name="World" type="SubViewport" parent="."]
+msaa_3d = 1
+size = Vector2i(960, 540)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World"]
+environment = SubResource("Env_night")
+
+[node name="Room" type="Node3D" parent="World"]
+script = ExtResource("2_room")
+
+[node name="Screen" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.403)
+cast_shadow = 0
+mesh = SubResource("Quad_screen")
+surface_material_override/0 = SubResource("Mat_screen")
+
+[node name="DeskLamp" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.04, -0.6)
+light_color = Color(1, 0.824, 0.541, 1)
+light_energy = 0.9
+shadow_enabled = true
+omni_range = 3.0
+omni_attenuation = 1.4
+
+[node name="ScreenGlow" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.0)
+light_color = Color(0.498, 0.878, 0.627, 1)
+light_energy = 0.3
+light_cull_mask = 1
+omni_range = 2.4
+omni_attenuation = 1.6
+
+[node name="HallLight" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 2.3, -4.85)
+light_color = Color(1, 0.69, 0.439, 1)
+light_energy = 3.5
+shadow_enabled = true
+omni_range = 7.5
+omni_attenuation = 1.2
+
+[node name="WindowLight" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 2.0, -4.8)
+light_color = Color(0.42, 0.58, 0.9, 1)
+light_energy = 1.6
+shadow_enabled = true
+omni_range = 7.0
+omni_attenuation = 1.3
+
+[node name="Fill" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -1.5)
+light_color = Color(0.624, 0.706, 0.784, 1)
+light_energy = 0.18
+omni_range = 8.0
+
+[node name="CrtBounce" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.3, 0.2)
+light_color = Color(0.85, 0.9, 1, 1)
+light_energy = 0.25
+light_cull_mask = 2
+omni_range = 2.0
+
+[node name="Boss" type="Node3D" parent="World"]
+script = ExtResource("3_boss")
+
+[node name="Player" type="CharacterBody3D" parent="World"]
+script = ExtResource("8_player")
+
+[node name="Camera3D" type="Camera3D" parent="World/Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0.62)
+current = true
+fov = 58.0
+near = 0.05
+far = 40.0
+
+[node name="Display" type="TextureRect" parent="."]
+layout_mode = 3
+texture_filter = 2
+material = SubResource("Mat_post")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Subtitle" type="VBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 1.0
+anchor_right = 0.92
+anchor_bottom = 1.0
+offset_top = -128.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+alignment = 2
+
+[node name="Speaker" type="Label" parent="UI/Subtitle"]
+layout_mode = 2
+label_settings = SubResource("LS_speaker")
+horizontal_alignment = 1
+
+[node name="Line" type="Label" parent="UI/Subtitle"]
+layout_mode = 2
+label_settings = SubResource("LS_line")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="More" type="Label" parent="UI/Subtitle"]
+layout_mode = 2
+label_settings = SubResource("LS_small")
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -26.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LS_small")
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Crosshair" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_cross")
+
+[node name="AimHint" type="Label" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = 12.0
+offset_right = 80.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LS_aim")
+horizontal_alignment = 1

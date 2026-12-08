@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.playwright-mcp/
+
+# Godot
+.godot/
+build/
+
+# 本地输出：bot 模拟 / LLM 试玩结果（tools/sim.py、tools/llm_bot.py 默认写到 research/sim/）
+research/
+
+# 宣传片录制输出
+tools/trailer/out/
+
+.env

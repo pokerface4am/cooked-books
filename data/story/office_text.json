@@ -1,0 +1,31 @@
+{
+  "_doc": "3D 办公室层的全部文案（OfficeText 读，OfficeView 显示）。每条 {zh, en}，显示时经 UIStrings.pick 按当前语言取，缺语言回退 zh。数组 = 按顺序的台词。交互区的 prompt 字段存的是这里的键名（prompt_*）。boss_intro 不再开局自动播（开局台词由 StoryRunner 按 boss.json 的 intro 节点触发），只在老板队列空时按 B 调试键兜底用。改文案只改这里，不改代码。",
+  "hint_walk": {"zh": "WASD 走动 · 鼠标转头 · E 交互（对着椅子 E 坐下）· Esc 暂停", "en": "WASD walk · Mouse look · E interact (E at the chair to sit) · Esc pause"},
+  "hint_desk": {"zh": "E 坐到电脑前 · Tab 起身", "en": "E use the computer · Tab stand up"},
+  "aim_sit": {"zh": "E / 左键 坐下", "en": "E / Click  sit down"},
+  "continue": {"zh": "（左键 / E 继续）", "en": "(Click / E to continue)"},
+  "speaker_boss": {"zh": "老板", "en": "Boss"},
+  "boss_intro": [
+    {"zh": "还在加班？好。董事会周五要看第 3 季的数。", "en": "Still here? Good. The board wants Q3 numbers by Friday."},
+    {"zh": "我不管你怎么做，E 列我要看到六位数。", "en": "I don't care how. I want six figures in column E."},
+    {"zh": "对了，审计所换人了。姓周。你小心点。", "en": "Oh, and the auditors sent someone new. Zhou. Watch yourself."}
+  ],
+  "prompt_sit": {"zh": "E 坐下", "en": "E  sit down"},
+  "prompt_door": {"zh": "下班再说", "en": "Not until the work's done"},
+  "prompt_m5": {"zh": "（M5）查看", "en": "(M5) Inspect"},
+  "prompt_inspect": {"zh": "E 查看", "en": "E  inspect"},
+  "prompt_listen": {"zh": "E 收听", "en": "E  listen"},
+  "prompt_safe": {"zh": "E 输入密码", "en": "E  enter code"},
+  "prompt_safe_locked": {"zh": "今晚打不开了", "en": "Not opening tonight"},
+  "prompt_safe_noreport": {"zh": "还没有上季报表", "en": "No report from last quarter yet"},
+  "prompt_report": {"zh": "E 查看报表", "en": "E  view report"},
+  "inspect_close": {"zh": "E / Esc 关闭", "en": "E / Esc  close"},
+  "safe_title": {"zh": "保险柜", "en": "Safe"},
+  "safe_hint": {"zh": "输入四位密码（数字键 / 上下箭头，回车确认）", "en": "Enter the 4-digit code (number keys / arrows, Enter to confirm)"},
+  "safe_confirm": {"zh": "确认", "en": "Confirm"},
+  "safe_wrong": {"zh": "密码不对。还能试 {n} 次。", "en": "Wrong code. {n} tries left."},
+  "safe_locked": {"zh": "今晚打不开了。", "en": "It won't open tonight."},
+  "safe_empty": {"zh": "柜门开了。里面是空的，只有一圈落灰的印子，像是放过什么小东西。", "en": "The door swings open. It's empty, just a clean outline in the dust where something small used to be."},
+  "report_title": {"zh": "打印报表 · 第 {q} 季", "en": "Printed report · Q{q}"},
+  "report_caption": {"zh": "Q{q} · 季利润 {profit}", "en": "Q{q} · Quarter profit {profit}"}
+}

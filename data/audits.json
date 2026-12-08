@@ -1,0 +1,6 @@
+{"audits":[
+ {"id":"row1","name":{"zh":"抽查首行","en":"Spot Check: Row 1"},"desc":{"zh":"审计季第 1 行不计利润","en":"Audit quarter: row 1 earns nothing"},"effect":{"profit_exclude_row":0}},
+ {"id":"rush","name":{"zh":"加急审计","en":"Rush Audit"},"desc":{"zh":"审计季每次重算嫌疑 +5","en":"Audit quarter: +5 suspicion per recalc"},"effect":{"susp_flat_per_recalc":5}},
+ {"id":"check","name":{"zh":"账目核对","en":"Reconciliation"},"desc":{"zh":"审计季假账产值减半","en":"Audit quarter: cooked cards earn half"},"effect":{"fake_value_mul":0.5}},
+ {"id":"tight","name":{"zh":"时间紧迫","en":"Tight Deadline"},"desc":{"zh":"审计季只有 3 次重算","en":"Audit quarter: only 3 recalcs"},"effect":{"recalcs_base":3}}
+]}

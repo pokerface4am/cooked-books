@@ -1,0 +1,16 @@
+{
+  "_doc": "宏的完整解释（悬停时显示；zh ≤ 30 字，en ≤ 60 字符）；macros.json 里的 desc 是短说明。结构 {id: {zh, en}}。界面层 UIHelp 按当前语言读取。",
+  "freeze": {"zh": "季末清表时 A1 的牌留下，下一季接着算。", "en": "A1 keeps its card when the sheet is wiped at quarter end."},
+  "hiderow": {"zh": "第 4 行的假账牌不加嫌疑。", "en": "Cooked cards in row 4 add no suspicion."},
+  "offshore": {"zh": "嫌疑阈值基数 +25；审计季在加过的基础上再打折。", "en": "Base threshold +25. Audit Quarters discount the raised value."},
+  "overtime": {"zh": "每季可以多按一次回车重算，多一次凑目标。", "en": "One extra recalc every quarter to reach the target."},
+  "windows": {"zh": "每回合抽 4 张而不是 3 张，放牌上限不变。", "en": "Draw 4 cards a turn instead of 3. Placement limit unchanged."},
+  "autofill": {"zh": "每季开始 A1 自带一张零售收入；它不进牌库。", "en": "Each quarter starts with Retail Revenue in A1, outside your deck."},
+  "condfmt": {"zh": "重算时，值达到 1000 的格再乘 1.2。", "en": "On recalc, cells worth 1000 or more get ×1.2."},
+  "mergecell": {"zh": "本格和左格的牌角色相同（如都是乘数）时，本格翻倍。", "en": "A cell doubles if its left neighbor has the same role."},
+  "extaudit": {"zh": "审计季阈值和普通季一样高，但每季目标都 ×1.2。", "en": "Audit threshold stays at full height, but every target is ×1.2."},
+  "round10": {"zh": "每格的值向上取到 100 的倍数，比如 21 记 100。", "en": "Each cell rounds up to a multiple of 100: 21 becomes 100."},
+  "taxadv": {"zh": "合规牌每次重算减掉的嫌疑翻倍。", "en": "Clean cards remove twice the suspicion each recalc."},
+  "sprint": {"zh": "每季最后一次重算，这次的利润翻倍。", "en": "The last recalc of each quarter earns double."},
+  "carry": {"zh": "季末不清表，留到审计季过后；代价：每季少 2 次重算。", "en": "Sheet stays until the audit is passed; 2 fewer recalcs a quarter."}
+}

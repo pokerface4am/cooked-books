@@ -1,0 +1,15 @@
+{"macros":[
+ {"id":"freeze","name":{"zh":"冻结窗格","en":"Freeze Panes"},"desc":{"zh":"A1 季末不清空","en":"A1 is kept at quarter end"},"effect":{"freeze_cells":[0]}},
+ {"id":"hiderow","name":{"zh":"隐藏行","en":"Hide Row"},"desc":{"zh":"第 4 行假账嫌疑归零","en":"Row 4 cooked cards: no suspicion"},"unlock":"susp90_win","effect":{"hide_row":3}},
+ {"id":"offshore","name":{"zh":"离岸账户","en":"Offshore Account"},"desc":{"zh":"嫌疑阈值 +25","en":"Suspicion threshold +25"},"unlock":"first_win","effect":{"susp_threshold_add":25}},
+ {"id":"overtime","name":{"zh":"加班文化","en":"Crunch Culture"},"desc":{"zh":"每季多 1 次重算","en":"+1 recalc every quarter"},"effect":{"recalcs_add":1}},
+ {"id":"windows","name":{"zh":"多开窗口","en":"New Window"},"desc":{"zh":"每回合抽 4 张","en":"Draw 4 cards each turn"},"effect":{"draw_add":1}},
+ {"id":"autofill","name":{"zh":"自动填充","en":"Autofill"},"desc":{"zh":"季初 A1 自带零售收入","en":"Quarters start with Retail in A1"},"unlock":"cell_1e6","effect":{"autofill_card_id":"retail"}},
+ {"id":"condfmt","name":{"zh":"条件格式","en":"Conditional Formatting"},"desc":{"zh":"值 >= 1000 的格 ×1.2","en":"Cells worth 1000+ ×1.2"},"effect":{"post_mul_ge_threshold":1000,"post_mul_ge_factor":1.2}},
+ {"id":"mergecell","name":{"zh":"合并单元格","en":"Merge Cells"},"desc":{"zh":"左邻同角色时本格 ×2","en":"×2 if left neighbor has same role"},"unlock":"pass_audit1","effect":{"merge_same_role_mul":2}},
+ {"id":"extaudit","name":{"zh":"外部审计师","en":"External Auditor"},"desc":{"zh":"审计阈值不降，目标 ×1.2","en":"Full audit threshold, targets ×1.2"},"unlock":"macro4","effect":{"ext_audit":true}},
+ {"id":"round10","name":{"zh":"四舍五入","en":"Rounding"},"desc":{"zh":"格值向上取整到 100","en":"Cells round up to 100s"},"effect":{"round_up_to":100}},
+ {"id":"taxadv","name":{"zh":"税务顾问","en":"Tax Advisor"},"desc":{"zh":"合规牌减嫌疑翻倍","en":"Clean cards remove 2× suspicion"},"effect":{"clean_bonus_mul":2}},
+ {"id":"sprint","name":{"zh":"期末冲刺","en":"Quarter-End Push"},"desc":{"zh":"每季最后一次重算 ×2","en":"Last recalc of a quarter ×2"},"effect":{"tick_mul_last":2}},
+ {"id":"carry","name":{"zh":"长期挂账","en":"Long-Term Accrual"},"desc":{"zh":"表格留到审计，每季少 2 次重算","en":"Sheet kept to audit; 2 fewer recalcs"},"unlock":"runs_3","effect":{"board_keep_year":true,"recalcs_add":-2}}
+]}

@@ -1,0 +1,7 @@
+{
+  "_doc": "审计规则的完整解释（悬停时显示；zh ≤ 30 字，en ≤ 60 字符）；audits.json 里的 desc 是短说明。结构 {id: {zh, en}}。界面层 UIHelp 按当前语言读取。",
+  "row1": {"zh": "审计季里第 1 行照常算值、能被引用，但不计入利润。", "en": "In the Audit Quarter row 1 still computes and feeds, but earns nothing."},
+  "rush": {"zh": "审计季里每次重算嫌疑额外 +5，表上没假账也加。", "en": "In the Audit Quarter every recalc adds +5 suspicion, cooked or not."},
+  "check": {"zh": "审计季里假账牌算出的值减半，嫌疑照常加。", "en": "In the Audit Quarter cooked cards earn half. Suspicion is unchanged."},
+  "tight": {"zh": "审计季的重算基数是 3 次；宏加的次数照加。", "en": "The Audit Quarter has a base of 3 recalcs. Macro bonuses still apply."}
+}

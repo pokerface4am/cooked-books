@@ -1,0 +1,14 @@
+{"achievements":[
+ {"id":"reach_audit1","kind":"reach_season","arg":3,"name":{"zh":"迎检","en":"Brace for Audit"},"desc":{"zh":"走到审计季 1","en":"Reach Audit 1"}},
+ {"id":"pass_audit1","kind":"pass_season","arg":3,"name":{"zh":"有惊无险","en":"Close Call"},"desc":{"zh":"通过审计季 1","en":"Pass Audit 1"}},
+ {"id":"runs_3","kind":"runs_started","arg":3,"name":{"zh":"老员工","en":"Old Hand"},"desc":{"zh":"开过 3 局","en":"Start 3 runs"}},
+ {"id":"first_bust","kind":"bust_in_audit","name":{"zh":"约谈","en":"A Little Chat"},"desc":{"zh":"在审计季出局","en":"Get knocked out in an audit quarter"}},
+ {"id":"cell_1e6","kind":"max_cell","arg":300000,"name":{"zh":"三十万单元格","en":"Big Cell"},"desc":{"zh":"单格数值达到 300,000","en":"A single cell reaches 300,000"}},
+ {"id":"cell_1e9","kind":"max_cell","arg":1000000000,"name":{"zh":"十亿单元格","en":"Billion-Dollar Cell"},"desc":{"zh":"单格数值达到 1,000,000,000","en":"A single cell reaches 1,000,000,000"}},
+ {"id":"first_win","kind":"win","name":{"zh":"年报出炉","en":"Annual Report"},"desc":{"zh":"任意难度通关","en":"Win on any difficulty"}},
+ {"id":"win_standard","kind":"win","difficulties":["standard","strict"],"name":{"zh":"标准操作","en":"Standard Procedure"},"desc":{"zh":"标准或更难难度通关","en":"Win on Standard or harder"}},
+ {"id":"win_strict","kind":"win","difficulties":["strict"],"name":{"zh":"零容忍","en":"Zero Tolerance"},"desc":{"zh":"严格难度通关","en":"Win on Strict"}},
+ {"id":"no_fake_win","kind":"no_fake_win","name":{"zh":"清白之身","en":"Clean Books"},"desc":{"zh":"一张假账都不放并通关","en":"Win without placing a single cooked card"}},
+ {"id":"susp90_win","kind":"susp_ratio_win","arg":0.9,"name":{"zh":"走钢丝","en":"Tightrope"},"desc":{"zh":"嫌疑曾达到阈值的 90% 仍通关","en":"Win after suspicion hit 90% of the limit"}},
+ {"id":"macro4","kind":"macros_taken","arg":4,"name":{"zh":"宏大师","en":"Macro Master"},"desc":{"zh":"一局拿满 4 个宏","en":"Take 4 macros in one run"}}
+]}
